@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142d4e">
+  <meta name="description" content="Findora helps campus communities report, discover and recover lost belongings.">
+  <title>Findora — Campus Lost & Found</title>
+<style>/* FINDORA — visual system */
+:root {
+  --navy: #142d4e;
+  --navy-deep: #0d213b;
+  --teal: #20a69a;
+  --teal-dark: #147d76;
+  --cream: #f4f1e8;
+  --paper: #fffefa;
+  --ink: #182b40;
+  --muted: #718092;
+  --line: #e5e9e7;
+  --amber: #f2b866;
+  --shadow: 0 22px 60px rgba(20, 45, 78, .10);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { font-family: "DM Sans", Arial, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.6; }
+a { color: inherit; }
+.site-header { min-height: 82px; padding: 0 7.5%; display: flex; align-items: center; justify-content: space-between; gap: 28px; background: var(--paper); position: sticky; top: 0; z-index: 20; border-bottom: 1px solid rgba(20,45,78,.07); }
+.brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; color: var(--navy); font: 800 23px/1 "Manrope", sans-serif; letter-spacing: -1.2px; }
+.brand-mark { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 13px 13px 13px 4px; background: var(--teal); color: white; font: 800 25px/1 "Manrope", sans-serif; letter-spacing: -2px; }
+.brand-dot { color: var(--teal); }
+.brand small { display: block; margin-top: 5px; font: 700 8px/1 "DM Sans", sans-serif; letter-spacing: 1.55px; color: #82909d; }
+.main-nav { display: flex; align-items: center; gap: clamp(16px, 2.8vw, 38px); }
+.main-nav a { color: #526174; text-decoration: none; font-size: 13px; font-weight: 700; transition: color .2s; }
+.main-nav a:hover { color: var(--teal-dark); }
+.main-nav .nav-login { color: var(--navy); border: 1px solid #dce4e4; padding: 11px 16px; border-radius: 9px; }
+.nav-login span { color: var(--teal); margin-left: 7px; }
+.hero { min-height: 620px; padding: 85px 10% 42px; background: var(--cream); display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 35px; position: relative; overflow: hidden; }
+.hero:before { content: ""; position: absolute; width: 520px; height: 520px; border-radius: 50%; background: rgba(32,166,154,.07); right: -130px; top: -190px; }
+.hero-copy { position: relative; z-index: 2; max-width: 590px; }
+.eyebrow { color: var(--teal-dark); font-size: 10px; font-weight: 800; letter-spacing: 2px; margin-bottom: 18px; }
+.eyebrow-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); margin-right: 8px; box-shadow: 0 0 0 4px rgba(32,166,154,.13); }
+.hero h1, h2 { font-family: "Manrope", sans-serif; letter-spacing: -2.5px; font-weight: 800; }
+.hero h1 { font-size: clamp(43px, 5.3vw, 68px); line-height: 1.09; color: var(--navy); }
+.hero h1 span, h2 span { color: var(--teal-dark); }
+.hero-lead { max-width: 500px; margin-top: 22px; color: #687889; font-size: 15px; line-height: 1.85; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 30px; }
+.button { min-height: 49px; padding: 0 20px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; gap: 17px; text-decoration: none; border: 0; font: 700 13px "DM Sans", sans-serif; cursor: pointer; transition: transform .2s, background .2s, box-shadow .2s; }
+.button:hover { transform: translateY(-2px); }
+.button-primary { color: white; background: var(--navy); box-shadow: 0 9px 20px rgba(20,45,78,.15); }
+.button-primary:hover { background: var(--teal-dark); }
+.button-quiet { color: var(--navy); background: transparent; }
+.button-quiet:hover { background: rgba(255,255,255,.65); }
+.hero-note { margin-top: 33px; color: #82909a; font-size: 11px; font-weight: 600; }
+.note-icon { color: var(--amber); font-size: 17px; margin-right: 8px; }
+.hero-art { min-height: 430px; position: relative; display: grid; place-items: center; z-index: 1; }
+.art-orbit { position: absolute; border: 1px solid rgba(32,166,154,.22); border-radius: 50%; }
+.orbit-one { width: 390px; height: 390px; }
+.orbit-two { width: 315px; height: 315px; border-style: dashed; }
+.art-card { position: absolute; border-radius: 17px; box-shadow: var(--shadow); }
+.card-main { width: 275px; min-height: 320px; padding: 22px; background: white; z-index: 2; transform: rotate(-3deg); }
+.illustration-top { display: flex; justify-content: space-between; align-items: center; }
+.illustration-tag, .mini-label, .form-kicker { font-size: 9px; font-weight: 800; letter-spacing: 1.5px; color: var(--teal-dark); }
+.sparkle { color: var(--amber); font-size: 22px; }
+.item-illustration { height: 145px; margin: 16px 0 14px; border-radius: 13px; background: #e7f3ef; display: flex; justify-content: center; align-items: center; position: relative; overflow: hidden; }
+.item-illustration:after { content: ""; position: absolute; width: 190px; height: 190px; border: 1px solid rgba(20,125,118,.16); border-radius: 50%; }
+.notebook { width: 76px; height: 98px; border-radius: 6px 10px 10px 6px; background: #f1bd70; box-shadow: 7px 8px 0 #d99c50; transform: rotate(9deg); display: flex; flex-direction: column; justify-content: center; gap: 12px; padding-left: 18px; z-index: 1; }
+.notebook span { width: 38px; height: 2px; border-radius: 3px; background: rgba(92,75,52,.35); }
+.pencil { position: absolute; width: 9px; height: 88px; border-radius: 5px; background: var(--teal); transform: rotate(35deg) translate(43px,-3px); z-index: 2; }
+.art-item-name { font: 800 19px "Manrope", sans-serif; color: var(--navy); }
+.art-item-sub { font-size: 11px; color: #8995a0; }
+.art-card-footer { display: flex; align-items: center; gap: 8px; border-top: 1px solid #edf0ed; margin-top: 17px; padding-top: 13px; font-size: 9px; font-weight: 700; color: #85919b; }
+.avatar-stack { display: flex; }
+.avatar-stack i { width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: var(--navy); color: white; font-style: normal; font-size: 9px; border: 2px solid white; }
+.avatar-stack i + i { margin-left: -6px; background: var(--teal); }
+.footer-check { margin-left: auto; background: #e1f4ed; color: var(--teal-dark); border-radius: 50%; width: 19px; height: 19px; text-align: center; line-height: 19px; }
+.card-back { width: 190px; padding: 17px; right: 1%; top: 12%; background: var(--navy); color: white; transform: rotate(7deg); z-index: 1; }
+.card-back strong { display: block; margin: 7px 0 12px; font: 700 14px "Manrope", sans-serif; }
+.mini-label { color: #91d9ce; font-size: 8px; }
+.mini-pill { display: inline-block; padding: 5px 8px; border-radius: 20px; background: rgba(255,255,255,.12); color: #d9e8e7; font-size: 8px; }
+.floating-chip { position: absolute; z-index: 3; padding: 10px 14px; border-radius: 9px; background: white; box-shadow: 0 10px 30px rgba(20,45,78,.12); color: #657487; font-size: 10px; font-weight: 700; }
+.chip-top { top: 10%; left: 1%; transform: rotate(-5deg); }
+.chip-top span { color: var(--amber); margin-right: 5px; }
+.chip-bottom { bottom: 9%; right: 0; transform: rotate(3deg); }
+.chip-check { color: var(--teal-dark); background: #e0f3ed; border-radius: 50%; padding: 2px 5px; margin-right: 5px; }
+.hero-bottom { grid-column: 1/-1; display: flex; align-items: center; gap: 17px; color: #9ba49f; font-size: 8px; font-weight: 800; letter-spacing: 1.6px; margin-top: 20px; }
+.hero-line { width: 48px; height: 1px; background: #c9d2cc; }
+.intro-strip { padding: 33px 10%; background: var(--navy); color: white; display: flex; align-items: center; justify-content: space-between; }
+.intro-strip p { color: #c2ced7; font-size: 14px; line-height: 1.8; }
+.intro-strip strong { color: white; font: 700 17px "Manrope", sans-serif; }
+.strip-symbol { font-size: 30px; color: var(--amber); }
+.section { padding: 94px 10%; }
+.section-heading { display: flex; justify-content: space-between; align-items: end; gap: 35px; margin-bottom: 38px; }
+.section-heading h2, .report-copy h2, .closing-cta h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.16; color: var(--navy); }
+.section-heading > p { max-width: 360px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+.steps-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 17px; }
+.step-card { padding: 26px; border: 1px solid var(--line); border-radius: 13px; background: white; transition: transform .2s, box-shadow .2s; }
+.step-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.step-number { color: #a4afb7; font-size: 10px; font-weight: 800; letter-spacing: 1px; }
+.step-number span { color: var(--teal-dark); margin-left: 8px; font-size: 8px; }
+.step-icon { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 15px; margin: 27px 0 20px; font-size: 25px; font-weight: 700; }
+.icon-report { color: #187f78; background: #e2f3ee; }
+.icon-match { color: #a46a1d; background: #fbf0dc; }
+.icon-return { color: #455e9b; background: #e9eefb; }
+.step-card h3 { font: 700 17px "Manrope", sans-serif; color: var(--navy); margin-bottom: 9px; }
+.step-card p { color: var(--muted); font-size: 12px; line-height: 1.8; }
+.report-section { background: #edf4f0; display: grid; grid-template-columns: .8fr 1.2fr; gap: 8%; align-items: center; }
+.report-copy { max-width: 380px; }
+.report-copy > p { color: var(--muted); font-size: 13px; line-height: 1.9; margin-top: 19px; }
+.report-promise { display: flex; gap: 13px; margin-top: 33px; padding-top: 22px; border-top: 1px solid #d7e3dc; }
+.report-promise > span { color: var(--amber); font-size: 22px; }
+.report-promise strong, .report-promise small { display: block; }
+.report-promise strong { color: var(--navy); font-size: 12px; }
+.report-promise small { color: #7c8b8a; font-size: 10px; line-height: 1.7; margin-top: 4px; }
+.form-panel { padding: 31px; background: white; border: 1px solid #e6ece7; border-radius: 16px; box-shadow: 0 18px 45px rgba(20,45,78,.07); }
+.form-panel-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+.form-panel-heading h3 { color: var(--navy); font: 800 20px "Manrope", sans-serif; margin-top: 4px; }
+.form-spark { font-size: 28px; color: var(--amber); }
+#itemForm { display: flex; flex-direction: column; gap: 15px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+.field-group { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.field-group label { color: #34485c; font-size: 11px; font-weight: 700; }
+input, select, textarea { width: 100%; min-width: 0; padding: 12px 13px; border: 1px solid #e0e7e4; border-radius: 8px; color: var(--ink); background: #fcfdfb; font: 12px "DM Sans", sans-serif; outline: none; transition: border .2s, box-shadow .2s; }
+input:focus, select:focus, textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(32,166,154,.11); }
+textarea { min-height: 95px; resize: vertical; }
+input::placeholder, textarea::placeholder { color: #a2adb5; }
+.field-hint { color: #91a09e; font-size: 9px; }
+.submit-button { width: 100%; margin-top: 3px; }
+.form-footnote { color: #9aa5a8; font-size: 10px; text-align: center; }
+.browse-section { background: var(--paper); }
+.browse-heading { margin-bottom: 25px; }
+.browse-controls { display: flex; gap: 12px; margin-bottom: 23px; }
+.search-wrap { display: flex; align-items: center; gap: 9px; flex: 1; padding-left: 14px; border: 1px solid var(--line); border-radius: 9px; color: var(--teal-dark); }
+.search-wrap input { border: 0; box-shadow: none; background: transparent; }
+.search-wrap input:focus { box-shadow: none; }
+.browse-controls > select { max-width: 175px; }
+.item-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 15px; }
+.item-card { background: white; border: 1px solid var(--line); border-radius: 12px; padding: 19px; min-width: 0; transition: box-shadow .2s, transform .2s; }
+.item-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.item-card h3 { font: 700 15px "Manrope", sans-serif; color: var(--navy); margin: 8px 0 12px; }
+.item-card p { color: #748292; font-size: 11px; margin: 6px 0; overflow-wrap: anywhere; }
+.item-card .status { display: inline-flex; margin-top: 12px; padding: 5px 9px; border-radius: 20px; background: #e4f4ed; color: #167b62; font-size: 9px; font-weight: 800; }
+.item-card .status.returned { background: #edf0f2; color: #687582; }
+.item-card button { margin-top: 13px; border: 0; border-radius: 7px; background: var(--navy); color: white; padding: 9px 12px; cursor: pointer; font: 700 10px "DM Sans", sans-serif; }
+.item-card button:hover { background: var(--teal-dark); }
+.empty-state { grid-column: 1/-1; padding: 28px; text-align: center; color: #84918e; background: #f7f9f6; border: 1px dashed #dce5df; border-radius: 10px; font-size: 12px; }
+.closing-cta { margin: 0 7.5% 70px; padding: 48px 6%; background: var(--navy); border-radius: 18px; display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+.closing-cta .eyebrow { color: #8ed6ca; }
+.closing-cta h2 { color: white; font-size: clamp(30px, 3.6vw, 42px); }
+.closing-cta h2 span { color: #81d2c5; }
+.button-light { background: white; color: var(--navy); flex-shrink: 0; }
+.button-light:hover { background: #e6f4ef; }
+.site-footer { padding: 28px 7.5%; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); }
+.footer-brand { transform: scale(.88); transform-origin: left center; }
+.site-footer > p { color: #8b979f; font-size: 10px; }
+.back-top { color: #6d7e89; text-decoration: none; font-size: 9px; font-weight: 800; letter-spacing: 1px; }
+.back-top:hover { color: var(--teal-dark); }
+
+/* Keep the student login page consistent with Findora. */
+body:has(.report:not(.report-section)) { background: var(--cream); }
+body:has(.report:not(.report-section)) header { background: var(--navy); color: white; padding: 18px 7.5%; }
+body:has(.report:not(.report-section)) header h2 { color: white; font: 800 20px "Manrope", sans-serif; }
+body:has(.report:not(.report-section)) .report:not(.report-section) { max-width: 480px; margin: 45px auto; padding: 32px; background: white; border-radius: 15px; box-shadow: var(--shadow); }
+body:has(.report:not(.report-section)) .report h2 { font: 800 22px "Manrope", sans-serif; color: var(--navy); margin-bottom: 18px; }
+body:has(.report:not(.report-section)) .report form { display: flex; flex-direction: column; gap: 12px; }
+body:has(.report:not(.report-section)) .report button { border: 0; border-radius: 8px; background: var(--navy); color: white; padding: 13px; font-weight: 700; cursor: pointer; }
+body:has(.report:not(.report-section)) .report button:hover { background: var(--teal-dark); }
+body:has(.report:not(.report-section)) #message { margin-top: 15px; color: var(--teal-dark); font-weight: 700; }
+@media (max-width: 900px) {
+  .site-header { padding: 15px 5%; }
+  .hero { padding: 70px 7% 35px; }
+  .section { padding: 75px 7%; }
+  .report-section { gap: 5%; }
+  .main-nav { gap: 14px; }
+  .main-nav a { font-size: 11px; }
+}
+@media (max-width: 700px) {
+  .site-header { position: relative; flex-direction: column; align-items: flex-start; }
+  .main-nav { width: 100%; flex-wrap: wrap; gap: 8px 16px; }
+  .main-nav .nav-login { padding: 7px 10px; }
+  .hero { grid-template-columns: 1fr; padding: 62px 7% 25px; }
+  .hero-art { min-height: 370px; margin-top: 8px; }
+  .orbit-one { width: 320px; height: 320px; }
+  .orbit-two { width: 260px; height: 260px; }
+  .card-back { right: 0; }
+  .chip-top { left: 0; }
+  .hero-bottom { margin-top: 12px; }
+  .section-heading { align-items: flex-start; flex-direction: column; gap: 14px; }
+  .steps-grid { grid-template-columns: 1fr; }
+  .report-section { grid-template-columns: 1fr; gap: 35px; }
+  .report-copy { max-width: 560px; }
+  .form-panel { padding: 23px 18px; }
+  .closing-cta { margin: 0 5% 45px; padding: 35px 25px; align-items: flex-start; flex-direction: column; }
+  .site-footer { flex-wrap: wrap; }
+  .site-footer > p { order: 3; width: 100%; }
+}
+@media (max-width: 430px) {
+  .hero h1 { font-size: 42px; }
+  .form-row { grid-template-columns: 1fr; }
+  .browse-controls { flex-direction: column; }
+  .browse-controls > select { max-width: none; }
+  .card-main { width: 245px; }
+  .card-back { width: 155px; right: -8px; }
+  .floating-chip { font-size: 9px; }
+}
+
+
+/* Report cards and suggested-match styling */
+.item-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.report-type { display: inline-flex; padding: 5px 9px; border-radius: 20px; font-size: 8px; font-weight: 800; letter-spacing: .8px; }
+.report-lost { color: #9b5a26; background: #fff0df; }
+.report-found { color: #147d76; background: #e2f3ee; }
+.report-id { color: #a0aab0; font-size: 8px; font-weight: 700; letter-spacing: .7px; }
+.item-card .item-meta { color: #6f8190; }
+.item-card .item-description { margin-top: 12px; padding-top: 11px; border-top: 1px solid #edf0ed; color: #536577; line-height: 1.7; }
+.possible-match { display: flex; flex-direction: column; gap: 4px; margin-top: 14px; padding: 11px 12px; border: 1px solid #d7ebe4; border-radius: 8px; background: #f1f8f4; }
+.possible-match strong { color: #147d76; font-size: 10px; }
+.possible-match span { color: #344c5d; font-size: 11px; font-weight: 700; }
+.possible-match small { color: #82918e; font-size: 9px; line-height: 1.5; }
+
+/* Findora final project additions */
+.account-notice{margin:-5px 0 18px;padding:11px 14px;border:1px solid #dce8e1;border-radius:9px;background:#f5faf6;color:#5d716c;font-size:11px}
+.inline-action,.secondary-button{border:1px solid #dce5e1;background:white;color:#29455d;border-radius:7px;padding:8px 12px;font:700 11px "DM Sans",sans-serif;cursor:pointer}
+.inline-action{border:0;padding:0 4px;color:#147d76;text-decoration:underline}
+input[type=file]{padding:9px;background:#fff}
+.item-photo{width:100%;height:155px;object-fit:cover;border-radius:8px;margin:13px 0 3px;background:#edf2ef}
+.auth-intro{color:#71818c;font-size:12px;line-height:1.7;margin:-7px 0 17px}
+.security-page{background:#f4f1e8;min-height:100vh}
+.security-header{display:flex;justify-content:space-between;align-items:center;padding:18px 7.5%;background:#142d4e;color:#fff}
+.security-header nav a{color:#e5efed;text-decoration:none;font-size:12px}
+.security-main{max-width:1000px;margin:0 auto;padding:55px 24px 80px}
+.security-title{margin-bottom:28px}
+.security-title h1{font:800 clamp(34px,5vw,48px) "Manrope",sans-serif;color:#142d4e;margin:8px 0}
+.security-title p,.security-panel p{color:#71818c;font-size:13px;line-height:1.7}
+.security-panel{background:#fff;border:1px solid #e1e9e3;border-radius:14px;padding:24px;margin:18px 0;box-shadow:0 12px 35px rgba(20,45,78,.05)}
+.security-panel h2,.security-panel h3{font:800 19px "Manrope",sans-serif;color:#142d4e;margin-bottom:9px}
+.security-panel form{display:flex;gap:10px;margin-top:16px}
+.security-panel form input{flex:1}
+.security-panel button{cursor:pointer}
+.security-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.verify-form{display:grid!important;grid-template-columns:1fr 1fr auto}
+.security-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
+.security-item{border:1px solid #e6ece8;border-radius:10px;padding:15px;min-width:0}
+.security-item strong{font:700 13px "Manrope",sans-serif;color:#142d4e}
+.security-item p{font-size:11px;margin:8px 0}
+.security-thumb{width:100%;height:130px;object-fit:cover;border-radius:7px;margin-top:10px}
+#securityMessage,#verifyMessage{min-height:18px;color:#147d76;font-size:12px}
+[hidden]{display:none!important}
+@media(max-width:650px){.verify-form{grid-template-columns:1fr!important}.security-panel form{flex-direction:column}.security-toolbar{align-items:flex-start}}
+
+.my-reports-panel{margin:0 0 20px;padding:17px;background:white;border:1px solid #dce8e1;border-radius:10px}
+.my-reports-list{display:grid;gap:8px;margin-top:12px}
+.my-report-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px;border-bottom:1px solid #edf0ed;flex-wrap:wrap}
+.my-report-row strong{font:700 11px "Manrope",sans-serif;color:#142d4e}
+.my-report-row>span:nth-child(2){font-size:10px;color:#73828d}
+
+/* Premium design system — shared across all existing pages */
+:root{--navy:#101a35;--navy-deep:#0b1227;--teal:#6366f1;--teal-dark:#4338ca;--cream:#eef2ff;--paper:#f8fafc;--ink:#18233b;--muted:#526178;--line:#dce3ef;--amber:#b45309;--shadow:0 24px 65px rgba(30,41,90,.12)}
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:15px} .brand,.hero h1,h2,.step-card h3,.form-panel-heading h3,.item-card h3,.security-title h1,.security-panel h2,.security-panel h3{font-family:inherit;letter-spacing:-.035em} .site-header{background:rgba(248,250,252,.94);backdrop-filter:blur(16px)} .brand-mark,.button-primary{background:linear-gradient(135deg,#4338ca,#6d28d9)} .hero{background:radial-gradient(ellipse at 85% 25%,#ddd6fe 0,transparent 55%),linear-gradient(125deg,#fff,#eef2ff);min-height:600px} .hero h1{font-size:clamp(38px,5.4vw,76px);letter-spacing:-.065em} .hero-lead{font-size:17px;color:var(--muted)} .hero-art{isolation:isolate} .card-main{border:1px solid #e0e7ff;box-shadow:0 30px 80px #4338ca26} .item-illustration{background:linear-gradient(145deg,#eef2ff,#ddd6fe)} .card-back,.intro-strip,.closing-cta{background:linear-gradient(120deg,#101a35,#312e81)} .hero-note,.hero-bottom,.art-item-sub,.field-hint,.form-footnote,.site-footer>p{color:#526178} .section{padding-block:clamp(48px,7vw,100px)} .section-heading>p,.report-copy>p,.step-card p{font-size:15px} .step-card,.form-panel,.item-card,.security-panel,.my-reports-panel{border-radius:20px;box-shadow:0 6px 24px #101a3508} .step-card{padding:30px} .step-card h3,.item-card h3{font-size:20px} .report-section{background:linear-gradient(135deg,#eef2ff,#f5f3ff)} .field-group label{font-size:14px} input,select,textarea{font:inherit;min-height:46px;background:#fff;border-color:#cbd5e1;border-radius:11px} .button,.secondary-button,.item-card button{min-height:44px;font:600 14px system-ui;border-radius:11px} .button-quiet{border:1px solid #c7d2fe;background:#ffffffa0} .item-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:20px} .item-card{padding:22px;overflow-wrap:anywhere} .item-card p,.possible-match span,.account-notice,.my-report-row strong,.my-report-row>span:nth-child(2),.security-item p{font-size:14px;color:var(--muted)} .item-photo{height:190px;border-radius:12px} .report-type,.report-id,.item-card .status,.possible-match strong,.possible-match small{font-size:12px} .status{display:inline-block;border-radius:99px;background:#dcfce7;color:#166534;padding:5px 10px;font-size:12px;font-weight:700} .status.returned{background:#e2e8f0;color:#334155} .empty-state{font-size:15px;padding:48px;color:var(--muted);background:white} .security-page,.auth-page{background:radial-gradient(ellipse at top right,#ddd6fe,transparent 55%),#f8fafc} .security-header,.auth-header{background:#fff;color:var(--navy);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 7%} .security-header nav a{color:var(--navy);font-size:14px} .security-main{max-width:1200px} .security-title h1,.security-panel h2,.security-panel h3,.security-item strong{color:var(--navy)} .security-title p,.security-panel p,.auth-intro{font-size:15px;color:var(--muted)} .auth-shell{max-width:1100px;margin:60px auto;padding:0 24px;display:grid;grid-template-columns:1fr 1fr;gap:24px} .auth-shell .report{padding:32px;background:white;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)} .auth-shell form{display:grid;gap:12px} .auth-shell label{font-weight:600;font-size:14px} .auth-shell h2{margin-bottom:16px;font-size:27px} .auth-shell #message{grid-column:1/-1} .auth-shell button{background:linear-gradient(135deg,#4338ca,#6d28d9);color:white;border:0;padding:13px;border-radius:11px;font:600 15px system-ui;cursor:pointer} .auth-heading{grid-column:1/-1} .auth-heading h1{font-size:clamp(32px,5vw,52px);letter-spacing:-.05em} .feedback{padding:12px 16px;border-radius:10px;background:#eef2ff;color:#312e81;overflow-wrap:anywhere} .feedback.error{background:#fef2f2;color:#991b1b} .feedback:empty{display:none} .toast{position:fixed;bottom:24px;right:24px;max-width:min(420px,calc(100% - 48px));z-index:50;box-shadow:var(--shadow)} .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 24px} .stat{background:white;border:1px solid var(--line);padding:18px;border-radius:16px} .stat strong{display:block;font-size:30px;color:var(--navy)} .stat span{font-size:13px;color:var(--muted)} .preview{max-width:100%;max-height:180px;object-fit:contain;border-radius:12px} :focus-visible{outline:3px solid #6366f1;outline-offset:3px} button:disabled{opacity:.6;cursor:wait} .skip-link{position:absolute;left:12px;top:-100px;z-index:100;background:white;padding:12px} .skip-link:focus{top:12px} .hero-copy,.auth-shell,.security-title{animation:enter .5s ease-out both}@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}} @media(max-width:700px){.auth-shell{grid-template-columns:1fr;margin:28px auto;padding:0 16px}.main-nav a{font-size:13px;min-height:44px;display:flex;align-items:center}.hero-art{min-height:350px}.hero-bottom{flex-wrap:wrap}.stats{gap:6px}.stat{padding:12px}.stat strong{font-size:24px}.security-panel{padding:18px}.security-toolbar{flex-wrap:wrap}} @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* V2 application shell */
+.workspace,.staff-v2{background:#f2f4fa;color:#17213a;font-size:15px}.rail,.staff-rail{position:fixed;inset:0 auto 0 0;width:240px;background:#111a32;color:#dbe4ff;padding:32px 24px;display:flex;flex-direction:column;gap:24px;z-index:30}.rail .brand,.staff-rail .brand{color:white;font-size:30px}.rail-label,.staff-rail p{font-size:11px;letter-spacing:2px;color:#a5b4fc}.rail nav{display:grid;gap:8px}.rail nav a,.staff-rail>a:not(.brand){padding:12px;border-radius:10px;text-decoration:none;color:#e0e7ff;font-weight:600}.rail nav a:hover,.staff-rail a:hover{background:#293657}.rail-note{margin-top:auto;border:1px solid #384568;border-radius:16px;padding:18px}.rail-note p{font-size:13px;color:#b7c2dc}.workspace-main{margin-left:240px;padding:0 36px 48px;max-width:1700px}.topbar{display:flex;align-items:center;justify-content:space-between;min-height:86px;gap:12px}.dashboard-hero{background:radial-gradient(circle at 85% 20%,#6553d7,transparent 50%),linear-gradient(120deg,#111a32,#30256c);border-radius:28px;padding:48px;display:grid;grid-template-columns:1.3fr 1fr;align-items:center;color:white;overflow:hidden;min-height:340px}.dashboard-hero h1,.auth-visual h1{font-size:clamp(36px,4vw,65px);line-height:1.05;letter-spacing:-2px}.dashboard-hero h1 span{color:#bfc4ff}.dashboard-hero p{margin:20px 0;max-width:440px;color:#e0e7ff}.dashboard-hero .eyebrow,.auth-visual .eyebrow{color:#c7d2fe}.hero-graphic{position:relative;display:grid;place-items:center;min-height:230px}.radar{width:210px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle,transparent 0 28px,#ffffff30 29px 30px),#ffffff0d;border:1px solid #ffffff55;box-shadow:0 0 0 22px #ffffff09}.radar span{font-size:90px;color:white}.graphic-chip{position:absolute;bottom:10px;right:0;background:white;color:#312e81;border-radius:12px;padding:12px 18px;box-shadow:0 12px 35px #0003;font-weight:700}.metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0}.metric-grid article{background:white;border:1px solid #e0e5f0;border-radius:18px;padding:22px;display:grid;gap:6px}.metric-grid strong{font-size:36px;line-height:1.2;color:#4338ca}.metric-grid small,.metric-grid span{color:#53617a}.workspace .section{padding:30px 0;background:transparent}.workspace .section-heading h2{font-size:34px}.workspace .item-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}.workspace .item-card{padding:22px;border-radius:18px;box-shadow:0 4px 15px #17213a08}.workspace .item-card h3{font-size:20px}.workspace .item-card p{font-size:14px}.workspace .item-photo{height:190px}.extra-filters{display:flex;gap:12px;margin-bottom:20px}.workspace .report-section{grid-template-columns:1fr 1.6fr;gap:30px}.workspace .form-panel{border-radius:24px}.workspace input,.workspace select,.workspace textarea,.v2-auth input,.staff-v2 input{font-size:15px;min-height:46px}.workspace .field-group label{font-size:14px}.workspace .button,.workspace .item-card button{min-height:44px;font-size:14px}.workflow{margin-top:32px}.workflow h2{margin-bottom:18px}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:10px;z-index:100;background:white;padding:12px}dialog{margin:auto;padding:32px;border:0;border-radius:20px;max-width:min(90vw,480px)}dialog::backdrop{background:#111a32aa}dialog p{margin:20px 0}.dark{background:#151c30;color:#e0e7ff}.dark .section-heading h2,.dark .report-copy h2,.dark .workflow h2{color:#e0e7ff}.dark .metric-grid article,.dark .item-card,.dark .form-panel,.dark .step-card,.dark .account-notice,.dark .my-reports-panel{background:#e8ecf8}.v2-auth.auth-shell{max-width:1100px;display:grid;grid-template-columns:1fr 1fr;padding:0;gap:0;margin:35px auto;background:white;border-radius:26px;overflow:hidden;box-shadow:0 20px 70px #18213a22}.auth-visual{background:linear-gradient(145deg,#111a32,#5140bd);color:white;padding:48px;display:flex;flex-direction:column;gap:24px;justify-content:center}.auth-visual .radar{margin:20px auto}.auth-content{padding:32px;min-width:0}.auth-tabs{display:flex;gap:8px;margin-bottom:24px}.auth-tabs button{flex:1;padding:12px;border:1px solid #d9def0;border-radius:10px;background:#eef2ff;color:#312e81;cursor:pointer}.v2-auth .report{margin:0;padding:0;box-shadow:none;border:0}.v2-auth .auth-heading{margin-bottom:20px}.v2-auth .auth-heading h1{font-size:30px}.staff-v2 .security-header,.staff-v2 .security-main{margin-left:240px}.staff-v2 .security-main{max-width:none;padding:32px}.staff-v2 .security-panel{border-radius:20px}.staff-v2 .security-item{padding:20px}.staff-v2 .security-item strong{font-size:16px}.staff-v2 .security-item p{font-size:14px}@media(max-width:900px){.rail,.staff-rail{position:static;width:auto;padding:16px;gap:12px}.rail nav{display:flex;flex-wrap:wrap}.rail-note,.rail-label{display:none}.workspace-main,.staff-v2 .security-header,.staff-v2 .security-main{margin-left:0}.workspace-main{padding:0 20px 32px}.dashboard-hero{padding:30px}.v2-auth.auth-shell{margin:20px}.staff-rail{flex-direction:row;flex-wrap:wrap}}@media(max-width:600px){.dashboard-hero,.workspace .report-section,.v2-auth.auth-shell{grid-template-columns:1fr}.hero-graphic{min-height:200px}.radar{width:150px}.metric-grid{gap:8px}.metric-grid article{padding:12px}.metric-grid strong{font-size:26px}.metric-grid small{display:none}.extra-filters{flex-direction:column}.auth-visual{padding:28px}.auth-visual .radar{display:none}.auth-content{padding:24px}.staff-v2 .security-main{padding:20px}.topbar{font-size:12px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.demoBar{background:#122c49;color:white;font:500 14px/1.5 system-ui;padding:10px 16px;text-align:center}
+.demoBar button,.quick{font:inherit;font-weight:700;background:#baf3df;color:#123047;border:0;border-radius:8px;padding:6px 12px;cursor:pointer;margin:3px 6px}
+.quick{padding:12px 18px;margin:10px 0}
+body{font-family:"DM Sans",system-ui,sans-serif}
+</style></head><body><div id="view" style="display:contents"></div><template id="page-index" data-class="workspace"><a class="skip" href="#items">Skip to reports</a><aside class="rail"><a class="brand" href="#overview"><span class="brand-mark">f</span>findora.</a><p class="rail-label">WORKSPACE</p><nav><a href="#home">⌂ Overview</a><a href="#items">⌕ Explore reports</a><a href="#report">＋ Create report</a><a href="#items" id="accountLink">◎ Student login</a><a href="#security">◇ Security Desk</a></nav><div class="rail-note"><strong>Better together.</strong><p>Help your campus reconnect with what matters.</p></div><button id="themeToggle" class="secondary-button">Toggle theme</button></aside><main class="workspace-main"><div class="demoBar">Findora demo · Use fictional details only. Refresh to reset.</div><header class="topbar"><span>Campus / <strong>Overview</strong></span><a class="button button-primary" href="#report">＋ New report</a></header><section id="home" class="dashboard-hero"><div><div class="eyebrow">THE CAMPUS RECOVERY NETWORK</div><h1>Find what matters.<br><span>Bring it home.</span></h1><p>One place to report, discover and safely reunite with your belongings.</p><a class="button button-light" href="#items">Explore the board →</a></div><div class="hero-graphic" aria-hidden="true"><div class="radar"><span>⌕</span></div><div class="graphic-chip">✓ Community powered</div></div></section><section class="metric-grid" aria-label="Live report statistics"><article><span>All reports</span><strong id="metricTotal">—</strong><small>Campus activity</small></article><article><span>Active reports</span><strong id="metricActive">—</strong><small>Awaiting recovery</small></article><article><span>Returned items</span><strong id="metricReturned">—</strong><small>Successful hand-overs</small></article></section><section class="section browse-section" id="items">
+      <div class="section-heading browse-heading">
+        <div><div class="eyebrow">COMMUNITY BOARD</div><h2>Take a look around<span>.</span></h2></div>
+        <p>Browse recent reports and see if something looks familiar.</p>
+      </div>
+      <div class="stats" aria-label="Community report statistics"><div class="stat"><strong id="totalCount">—</strong><span>Total reports</span></div><div class="stat"><strong id="activeCount">—</strong><span>Active reports</span></div><div class="stat"><strong id="returnedCount">—</strong><span>Returned</span></div></div><div id="accountNotice" class="account-notice" aria-live="polite"></div>
+      <div id="myReportsPanel" class="my-reports-panel" hidden>
+        <div class="security-toolbar"><strong>My reports</strong><button type="button" id="closeMyReports" class="secondary-button">Close</button></div>
+        <div id="myReportsList" class="my-reports-list"></div>
+      </div>
+      <div class="browse-controls">
+        <label class="search-wrap" for="searchInput"><span>⌕</span><input type="search" id="searchInput" aria-label="Search reports" placeholder="Search by item, category or place..."></label>
+        <select id="filterType" aria-label="Filter reports">
+          <option value="All">All reports</option><option value="Lost">Lost items</option><option value="Found">Found items</option>
+        </select>
+      </div>
+      <div class="extra-filters"><select id="categoryFilter" aria-label="Category"><option value="All">All categories</option></select><select id="statusFilter" aria-label="Status"><option value="All">All statuses</option><option value="Active">Active</option><option value="Returned">Returned</option></select><select id="sortFilter" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option></select></div><div id="itemList" class="item-grid" aria-live="polite"><p class="empty-state">Loading community reports…</p></div>
+    </section><section class="report-section section" id="report">
+      <div class="report-copy">
+        <div class="eyebrow">START HERE</div>
+        <h2>Every report<br>makes a <span>difference.</span></h2>
+        <p>Tell the campus community what went missing or what you found. A few useful details can make all the difference.</p>
+        <div class="report-promise"><span>✦</span><div><strong>Helpful details matter</strong><small>Add a clear description and the place where the item was last seen or found.</small></div></div>
+      </div>
+      <div class="form-panel">
+        <div class="form-panel-heading"><div><span class="form-kicker">NEW REPORT</span><h3>Tell us about the item</h3></div><span class="form-spark">✳</span></div>
+        <form id="itemForm">
+          <div class="form-row">
+            <div class="field-group">
+              <label for="itemName">Item name</label>
+              <input type="text" id="itemName" maxlength="120" placeholder="e.g. Blue water bottle" required>
+            </div>
+            <div class="field-group">
+              <label for="itemType">Report type</label>
+              <select id="itemType" required>
+                <option value="">Choose one</option><option value="Lost">I lost this</option><option value="Found">I found this</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="category">Category</label>
+            <select id="category" required>
+              <option value="">Choose a category</option>
+              <option>Electronics</option><option>Books</option><option>Bags</option><option>Clothing</option><option>Keys</option><option>Documents</option><option>ID Cards</option><option>Stationery</option><option>Water Bottles</option><option>Accessories</option><option>Sports Equipment</option><option>Wallets &amp; Purses</option><option>Other</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="location">Location</label>
+            <input type="text" id="location" maxlength="200" placeholder="e.g. Near the library, second floor" required>
+            <small class="field-hint">Add a building, floor, room or nearby landmark.</small>
+          </div>
+          <div class="field-group">
+            <label for="description">Description</label>
+            <textarea id="description" maxlength="2000" placeholder="Colour, brand, identifying details or when it was last seen..." required></textarea>
+          </div>
+          <div class="field-group">
+            <label for="photo">Item photo (optional)</label>
+            <input type="file" id="photo" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+            <img id="photoPreview" class="preview" alt="Selected item photo" hidden><small class="field-hint">JPG, PNG or WEBP · maximum 2.5 MB.</small>
+          </div>
+          <button class="button button-primary submit-button" type="submit">Submit report <span aria-hidden="true">↗</span></button>
+          <p class="form-footnote">You’ll need to sign in before submitting a report.</p>
+        </form>
+      </div>
+    </section><section class="workflow"><h2>How Findora works</h2><div class="steps-grid"><article class="step-card"><h3>01 · Report</h3><p>Share the item details and location.</p></article><article class="step-card"><h3>02 · Discover</h3><p>Explore possible text-based matches.</p></article><article class="step-card"><h3>03 · Reunite</h3><p>Verify the hand-over at the Security Desk.</p></article></div></section></main><dialog id="codeDialog"><h2>Hand-over code</h2><p id="codeText"></p><button class="button button-primary" onclick="this.closest('dialog').close()">Done</button></dialog>  </template><template id="page-login" data-class="auth-page"><div class="demoBar">Findora demo · Use fictional details only. Refresh to reset.</div>
+<header class="auth-header"><a class="brand" href="#overview"><span class="brand-mark">f</span>findora.</a><a href="#overview">← Public board</a></header><main class="auth-shell v2-auth"><aside class="auth-visual"><span class="eyebrow">FINDORA / COMMUNITY</span><h1>Good things find their way back.</h1><p>Your campus. Your community. Your belongings.</p><div class="radar"><span>⌕</span></div></aside><div class="auth-content"><button class="quick" id="guest">Continue as Asha</button><div class="auth-tabs"><button type="button" id="showLogin">Sign in</button><button type="button" id="showRegister">Create account</button></div><div class="auth-heading"><div class="eyebrow">YOUR CAMPUS COMMUNITY</div><h1>Welcome to Findora.</h1><p class="auth-intro">Sign in or create an account to manage your reports.</p></div>
+<section class="report" id="registerPanel" hidden>
+<h2>Create your student account</h2>
+<p class="auth-intro">Register once, then sign in to post reports and manage items you found.</p>
+<form id="registerForm">
+<label for="regName">Full name</label><input type="text" id="regName" placeholder="Full name" autocomplete="name" required>
+<label for="regEmail">Email address</label><input type="email" id="regEmail" placeholder="Email address" autocomplete="email" required>
+<label for="regPassword">Password</label><input type="password" id="regPassword" placeholder="Create password (8+ characters)" minlength="8" autocomplete="new-password" required>
+<button type="submit">Create account</button>
+</form>
+</section><section class="report" id="loginPanel">
+
+<h2>Sign in</h2>
+<form id="loginForm">
+<label for="loginEmail">Email address</label><input type="email" id="loginEmail" placeholder="Email address" autocomplete="email" required>
+<label for="loginPassword">Password</label><input type="password" id="loginPassword" placeholder="Password" autocomplete="current-password" required>
+<button type="submit">Sign in</button>
+</form>
+</section><p id="message" class="feedback" role="status"></p></div></main>
+</template><template id="page-security" data-class="security-page staff-v2"><div class="demoBar">Findora demo · Use fictional details only. Refresh to reset.</div><aside class="staff-rail"><a class="brand" href="#overview">findora.</a><p>STAFF WORKSPACE</p><a href="#overview">Public board</a><a href="#dashboard">Hand-overs</a></aside>
+<header class="security-header">
+  <a class="brand" href="#overview"><span class="brand-mark">f</span><span>findora<span class="brand-dot">.</span><small>SECURITY DESK</small></span></a>
+  <nav><a href="#overview">Public board</a></nav>
+</header>
+<main class="security-main">
+  <div class="security-title"><div class="eyebrow">AUTHORIZED STAFF</div><h1>Security Desk</h1><p>Review active reports and verify hand-over codes before marking an item returned.</p></div>
+  <section id="loginPanel" class="security-panel">
+    <h2>Staff sign in</h2>
+    <p>Simulated desk · Enter demo to continue. Anyone can access this demo.</p>
+    <button class="quick" id="desk">Open demo desk</button><form id="securityLogin"><input aria-label="Security Desk password" id="adminPassword" type="password" placeholder="Security Desk password" autocomplete="current-password" required><button class="button button-primary" type="submit">Sign in</button></form>
+    <p class="feedback" id="securityMessage" role="status"></p>
+  </section>
+  <section id="dashboard" hidden>
+    <div class="security-toolbar"><h2>Item hand-overs</h2><button id="securityLogout" class="secondary-button">Sign out</button></div>
+    <div class="metric-grid"><article><span>Reports</span><strong id="staffTotal">—</strong></article><article><span>Active</span><strong id="staffActive">—</strong></article><article><span>Returned</span><strong id="staffReturned">—</strong></article></div><div class="security-panel verify-panel">
+      <h3>Verify a hand-over</h3>
+      <p>Enter the report number and the six-digit code presented by the claimant. Staff must independently confirm identity and ownership before verification. Successful verification marks the report as Returned.</p>
+      <form id="verifyForm" class="verify-form">
+        <input aria-label="Report ID" id="reportId" type="number" min="1" placeholder="Report ID" required>
+        <input aria-label="Six-digit code" id="verificationCode" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6-digit code" required>
+        <button class="button button-primary" type="submit">Verify & complete</button>
+      </form>
+      <p class="feedback" id="verifyMessage" role="status"></p>
+    </div>
+    <div class="security-panel">
+      <div class="security-toolbar"><h3>Recent reports</h3><button id="refreshReports" class="secondary-button">Refresh</button></div>
+      <div id="securityItems" class="security-items"><p>Loading…</p></div>
+    </div>
+  </section>
+</main>
+</template><script>
+const db={users:[{id:1,name:"Asha"}],uid:1,items:[
+ [6,"Blue steel bottle","Found","Water Bottles","Central Library","Navy blue bottle with a white moon sticker, found near the reading desks."],
+ [5,"Wireless earbuds","Lost","Electronics","Lecture Hall B","White charging case with a green silicone cover. Last seen in the front row."],
+ [4,"Blue water bottle","Lost","Water Bottles","Central Library","Steel bottle with a white moon sticker. Left behind after lunch."],
+ [3,"Cycle keys","Found","Keys","East Gate","Two keys on a red fabric loop, by the cycle stand."],
+ [2,"Calculus notebook","Lost","Books","Science Block","Spiral notebook with graph paper and a green cover."],
+ [1,"Canvas backpack","Found","Bags","Cafeteria","Grey bag with a stitched mountain patch."]
+].map(([id,name,item_type,category,location,description])=>({id,name,item_type,category,location,description,uid:id===6?1:0,returned:id===1}))};
+// Local simulation only. No server or access control.
+async function demoRequest(path, options={}) {
+ const user=db.users.find(u=>u.id===db.uid);
+ const data=options.body instanceof FormData?Object.fromEntries(options.body):JSON.parse(options.body||'{}');
+ const fail=error=>Response.json({error},{status:400});
+ const save=(v={})=>Response.json(v);
+ if(path==='/api/login'&&options.demo){db.uid=1;return save()}
+ const rows=db.items.map(i=>({...i,is_owner:i.uid===db.uid}));
+ const email=data.email?.toLowerCase();
+ if(path==='/api/register'||path==='/api/login'){
+   const account=db.users.find(u=>u.email===email);
+   const salt=account?.salt||crypto.randomUUID();
+   const bytes=s=>new TextEncoder().encode(s);
+   const password=await crypto.subtle.importKey('raw',bytes(data.password),'PBKDF2',false,['deriveBits']);
+   const hash=String(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:bytes(salt),iterations:200000,hash:'SHA-256'},password,256)));
+   if(path==='/api/register'){
+     if(account)return fail('Email already registered in this browser.');
+     db.users.push({id:crypto.randomUUID(),email,name:data.name,salt,hash});
+     return save({message:'Demo account created. Sign in now.'});
+   }
+   if(!account||account.hash!==hash)return fail('Check your demo email and password.');
+   db.uid=account.id;return save();
+ }
+ if(path==='/api/me')return Response.json({logged_in:!!user,name:user?.name});
+ if(path==='/api/logout'){delete db.uid;return save()}
+ if(path==='/api/items'&&!options.body)return Response.json(rows);
+ if(path==='/api/security/login'){
+   if(data.password!=='demo')return fail('Enter demo to continue.');
+   db.staff=true;return save();
+ }
+ if(path==='/api/security/logout'){db.staff=false;return save()}
+ if(path.startsWith('/api/security/')){
+   if(!db.staff)return fail('login required');
+   if(path.endsWith('/items'))return Response.json(rows);
+   const item=db.items.find(i=>i.id===Number(data.item_id));
+   if(!item?.code||item.code!==data.code||Date.now()>item.expiry)return fail('Invalid or expired code.');
+   item.returned=true;delete item.code;return save({message:'Item marked returned.'});
+ }
+ if(!user)return fail('Sign in first.');
+ if(path==='/api/my-items')return Response.json(rows.filter(i=>i.is_owner));
+ if(path==='/api/items'){
+   const {photo,...fields}=data;
+   if(photo){
+     if(!/^image\/(png|jpeg|webp)$/.test(photo.type)||photo.size>2500000)return fail('Use a PNG, JPEG or WebP under 2.5 MB.');
+     fields.image_url=await new Promise((resolve,reject)=>{
+       const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(photo);
+     });
+   }
+   db.items.unshift({...fields,id:db.items.length+1,uid:user.id,returned:false});
+   return save();
+ }
+ const item=db.items.find(i=>path==='/api/items/'+i.id+'/handover/start'&&i.uid===user.id&&!i.returned&&i.item_type==='Found');
+ if(!item)return fail('Report unavailable.');
+ item.code=String(100000+Math.floor(Math.random()*900000));
+ item.expiry=Date.now()+1800000;item.claim_status='Code issued';
+ return save({code:item.code});
+}
+
+function init_index(){
+const form = document.getElementById("itemForm");
+const itemList = document.getElementById("itemList");
+const searchInput = document.getElementById("searchInput");
+const filterType = document.getElementById("filterType");
+const accountNotice = document.getElementById("accountNotice");
+const accountLink = document.getElementById("accountLink");
+let items = [];
+for(const option of document.getElementById("category").options) if(option.value) document.getElementById("categoryFilter").add(new Option(option.text,option.value));
+for(const id of ["categoryFilter","statusFilter","sortFilter"]) document.getElementById(id).addEventListener("change",()=>displayItems());
+document.getElementById("themeToggle").onclick=()=>document.body.classList.toggle("dark");
+let currentUser = null;
+
+async function requestJSON(url, options={}) {
+    const response = await demoRequest(url, options);
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || "Something went wrong.");
+    return result;
+}
+
+async function loadAccount() {
+    try {
+        currentUser = await requestJSON("/api/me");
+        if (currentUser.logged_in) {
+            accountLink.textContent = "Hi, " + currentUser.name;
+            accountLink.href = "#items"; accountLink.onclick=loadMyReports;
+            accountNotice.innerHTML = "";
+            const label = document.createElement("span");
+            label.textContent = "Signed in as " + currentUser.name + ". ";
+            const logout = document.createElement("button");
+            logout.className = "inline-action";
+            logout.textContent = "Sign out";
+            logout.addEventListener("click", async () => {
+                try { await requestJSON("/api/logout", {method:"POST"}); render(true); } catch(err) { notify(err.message,true); }
+            });
+            const myReports = document.createElement("button");
+            myReports.className = "inline-action";
+            myReports.textContent = "View my reports";
+            myReports.addEventListener("click", loadMyReports);
+            accountNotice.append(label, myReports, document.createTextNode(" "), logout);
+        } else {
+            accountLink.href="#login"; accountNotice.textContent = "Sign in to submit reports and manage items you have found.";
+        }
+    } catch (_) {
+        accountNotice.textContent = "Sign in to submit reports and manage your reports.";
+    }
+}
+
+
+async function loadMyReports() {
+    const panel=document.getElementById("myReportsPanel");
+    const root=document.getElementById("myReportsList");
+    panel.hidden=false; root.innerHTML="Loading your reports…";
+    try {
+        const reports=await requestJSON("/api/my-items");
+        root.innerHTML="";
+        if(!reports.length){root.textContent="You have not submitted any reports yet.";return;}
+        reports.forEach(item=>{
+            const card=document.createElement("div");card.className="my-report-row";
+            const title=makeText("strong","","#"+item.id+" · "+item.name);
+            const detail=makeText("span","",item.item_type+" · "+item.location);
+            const status=makeText("span",item.returned?"status returned":"status",item.returned?"Returned":(item.claim_status==="Code issued"?"Hand-over code issued":"Active"));
+            card.append(title,detail,status);root.append(card);
+        });
+    } catch(err) { root.textContent=err.message; }
+}
+document.getElementById("closeMyReports").addEventListener("click",()=>{
+    document.getElementById("myReportsPanel").hidden=true;
+});
+
+function words(value) {
+    return (value || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ")
+        .split(/\s+/).filter(word => word.length > 2);
+}
+function overlapScore(first, second) {
+    const a = new Set(words(first)), b = new Set(words(second));
+    if (!a.size || !b.size) return 0;
+    let common = 0;
+    a.forEach(word => { if (b.has(word)) common += 1; });
+    return common / Math.max(a.size, b.size);
+}
+function findPossibleMatch(item) {
+    if (item.returned) return null;
+    const oppositeType = item.item_type === "Lost" ? "Found" : "Lost";
+    let best = null, bestScore = 0;
+    items.forEach(candidate => {
+        if (candidate.id === item.id || candidate.returned || candidate.item_type !== oppositeType) return;
+        let score = 0;
+        if ((item.category || "").toLowerCase() === (candidate.category || "").toLowerCase()) score += 2;
+        if (overlapScore(item.location, candidate.location) >= 0.5) score += 2;
+        score += overlapScore(item.name, candidate.name) * 3;
+        score += overlapScore(item.description, candidate.description) * 1.5;
+        if (score > bestScore) { bestScore = score; best = candidate; }
+    });
+    return bestScore >= 2.5 ? {item:best, score:bestScore} : null;
+}
+
+function makeText(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    element.textContent = text;
+    return element;
+}
+function displayItems() {
+    itemList.innerHTML = "";
+    const search = searchInput.value.toLowerCase().trim();
+    const filter = filterType.value;
+    const filtered = items.filter(item => {
+        const category = document.getElementById("categoryFilter").value;
+        const status = document.getElementById("statusFilter").value;
+        if(category !== "All" && item.category !== category) return false;
+        if(status !== "All" && (item.returned ? "Returned" : "Active") !== status) return false;
+        const all = [item.name,item.location,item.category,item.description].join(" ").toLowerCase();
+        return all.includes(search) && (filter === "All" || item.item_type === filter);
+    });
+    if (!filtered.length) {
+        itemList.appendChild(makeText("p","empty-state","No matching reports yet. Try another search or filter."));
+        return;
+    }
+    if(document.getElementById("sortFilter").value === "old") filtered.reverse();
+    filtered.forEach(item => {
+        const card = document.createElement("article"); card.className = "item-card";
+        const top = document.createElement("div"); top.className = "item-card-top";
+        top.append(makeText("span","report-type "+(item.item_type==="Lost"?"report-lost":"report-found"),item.item_type.toUpperCase()+" ITEM"),
+                    makeText("span","report-id","REPORT #"+item.id));
+        card.append(top);
+        if (item.image_url) {
+            const img = document.createElement("img");
+            img.src=item.image_url; img.alt="Photo of "+item.name; img.className="item-photo";
+            img.loading="lazy"; img.addEventListener("error",()=>img.replaceWith(makeText("p","empty-state","Photo unavailable"))); card.append(img);
+        }
+        card.append(
+            makeText("h3","",item.name),
+            makeText("p","item-meta","Category · "+item.category),
+            makeText("p","item-meta","Location · "+item.location),
+            makeText("p","item-description",item.description || "No additional description provided."),
+            makeText("span",item.returned?"status returned":"status",item.returned?"Returned":"Active report")
+        );
+        const match=findPossibleMatch(item);
+        if (match) {
+            const box=document.createElement("div"); box.className="possible-match";
+            box.append(makeText("strong","","✦ Possible related report"),
+                       makeText("span","",match.item.name+" · "+match.item.location),
+                       makeText("small","","Suggested from report details — confirm ownership in person."));
+            card.append(box);
+        }
+        if (currentUser && currentUser.logged_in && item.is_owner && !item.returned && item.item_type==="Found") {
+            const handover=document.createElement("button");
+            handover.textContent="Create hand-over code";
+            handover.addEventListener("click",async()=>{
+                try {
+                    const result=await requestJSON(`/api/items/${item.id}/handover/start`,{method:"POST"});
+                    document.getElementById("codeText").textContent = `Report #${item.id}: ${result.code}. Expires in 30 minutes. Share only with the intended claimant.`; document.getElementById("codeDialog").showModal();
+                } catch(err) { alert(err.message); }
+            });
+            card.append(handover);
+        }
+        itemList.append(card);
+    });
+}
+async function loadItems() {
+    try {
+        items=await requestJSON("/api/items");
+        document.getElementById("metricTotal").textContent=items.length;
+        document.getElementById("metricActive").textContent=items.filter(i=>!i.returned).length;
+        document.getElementById("metricReturned").textContent=items.filter(i=>i.returned).length;
+        document.getElementById("totalCount").textContent=items.length;
+        document.getElementById("activeCount").textContent=items.filter(i=>!i.returned).length;
+        document.getElementById("returnedCount").textContent=items.filter(i=>i.returned).length;
+        displayItems();
+    } catch(err) {
+        itemList.innerHTML="";
+        itemList.appendChild(makeText("p","empty-state","Unable to load reports. Please refresh and try again."));
+        console.error(err);
+    }
+}
+form.addEventListener("submit",async event=>{
+    event.preventDefault();
+    const submit=form.querySelector("button[type=submit]");
+    if(submit.disabled)return;
+    if(!currentUser?.logged_in){location.hash="login";return;}
+    submit.disabled=true;submit.textContent="Submitting…";
+    const data=new FormData();
+    data.append("name",document.getElementById("itemName").value.trim());
+    data.append("item_type",document.getElementById("itemType").value);
+    data.append("category",document.getElementById("category").value);
+    data.append("location",document.getElementById("location").value.trim());
+    data.append("description",document.getElementById("description").value.trim());
+    const photo=document.getElementById("photo").files[0];
+    if(photo) data.append("photo",photo);
+    try {
+        await requestJSON("/api/items",{method:"POST",body:data});
+        notify("Your report has been submitted.");
+        form.reset(); clearPreview(); await loadItems();
+    } catch(err) { notify(err.message,true); } finally { submit.disabled=false; submit.textContent="Submit report ↗"; }
+});
+searchInput.addEventListener("input",displayItems);
+filterType.addEventListener("change",displayItems);
+loadAccount().then(loadItems);
+
+let toastTimer;
+function notify(message,error=false){let node=document.getElementById("toast");if(!node){node=makeText("div","feedback toast","");node.id="toast";node.setAttribute("role","status");document.body.append(node);}node.className="feedback toast"+(error?" error":"");node.textContent=message;node.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>node.hidden=true,6500);}
+let previewURL;const preview=document.getElementById("photoPreview");
+function clearPreview(){if(previewURL)URL.revokeObjectURL(previewURL);previewURL=null;preview.removeAttribute("src");preview.hidden=true;}
+document.getElementById("photo").addEventListener("change",e=>{clearPreview();const file=e.target.files[0];if(!file)return;if(file.size>2500000||! /\.(jpg|jpeg|png|webp)$/i.test(file.name)){e.target.value="";notify("Choose a JPG, PNG or WEBP image under 2.5 MB.",true);return;}previewURL=URL.createObjectURL(file);preview.src=previewURL;preview.hidden=false;});
+
+}
+
+function init_login(){
+
+function switchAuth(register){document.getElementById('registerPanel').hidden=!register;document.getElementById('loginPanel').hidden=register;}
+document.getElementById('showLogin').onclick=()=>switchAuth(false);document.getElementById('showRegister').onclick=()=>switchAuth(true);
+for(const field of document.querySelectorAll('input[type=password]')){const b=document.createElement('button');b.type='button';b.textContent='Show password';b.onclick=()=>{field.type=field.type==='password'?'text':'password';b.textContent=field.type==='password'?'Show password':'Hide password';};field.after(b);}
+const message=document.getElementById("message");
+async function sendForm(url,data){
+ const response=await demoRequest(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+ const result=await response.json().catch(()=>({error:"Unexpected server response."}));
+ if(!response.ok) throw new Error(result.error||"Request failed.");
+ return result;
+}
+document.getElementById("registerForm").addEventListener("submit",async e=>{
+ e.preventDefault(); message.classList.remove("error"); message.textContent="Creating account…";
+ try{
+  const result=await sendForm("/api/register",{name:document.getElementById("regName").value.trim(),
+  email:document.getElementById("regEmail").value.trim(),
+  password:document.getElementById("regPassword").value});
+  message.textContent=result.message; e.target.reset();
+ }catch(err){message.classList.add("error");message.textContent=err.message;}
+});
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault(); message.classList.remove("error"); message.textContent="Signing in…";
+ try{await sendForm("/api/login",{email:document.getElementById("loginEmail").value.trim(),
+  password:document.getElementById("loginPassword").value});location.hash="overview";}
+ catch(err){message.classList.add("error");message.textContent=err.message;}
+});
+
+document.querySelector('#guest').onclick=()=>{db.uid=1;location.hash='overview'};
+}
+
+function init_security(){
+
+const loginPanel=document.getElementById("loginPanel");
+const dashboard=document.getElementById("dashboard");
+const securityMessage=document.getElementById("securityMessage");
+const verifyMessage=document.getElementById("verifyMessage");
+async function api(url,options={}){
+ const response=await demoRequest(url,options);
+ const result=await response.json().catch(()=>({}));
+ if(!response.ok) throw new Error(result.error||"Request failed.");
+ return result;
+}
+async function showDashboard(){
+ try{
+  const rows=await api("/api/security/items"); document.getElementById("staffTotal").textContent=rows.length; document.getElementById("staffActive").textContent=rows.filter(i=>!i.returned).length; document.getElementById("staffReturned").textContent=rows.filter(i=>i.returned).length;
+  loginPanel.hidden=true; dashboard.hidden=false;
+  const root=document.getElementById("securityItems"); root.innerHTML="";
+  if(!rows.length){root.textContent="No reports yet.";return;}
+  rows.forEach(item=>{
+   const card=document.createElement("article");card.className="security-item";
+   const title=document.createElement("strong");title.textContent="#"+item.id+" · "+item.name;
+   const meta=document.createElement("p");meta.textContent=item.item_type+" · "+item.category+" · "+item.location;
+   const state=document.createElement("span");state.className="status "+(item.returned?"returned":"");state.textContent=item.returned?"Returned":(item.claim_status && item.claim_status!=="None"?item.claim_status:"Active");
+   card.append(title,meta,state);
+   if(item.image_url){const img=document.createElement("img");img.src=item.image_url;img.alt="Item photo";img.className="security-thumb";card.append(img);}
+   root.append(card);
+  });
+ }catch(err){
+  if(err.message.includes("login required")){loginPanel.hidden=false;dashboard.hidden=true;}
+  else {securityMessage.textContent=err.message;}
+ }
+}
+document.getElementById("securityLogin").addEventListener("submit",async e=>{
+ e.preventDefault();securityMessage.textContent="Signing in…";
+ try{await api("/api/security/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:document.getElementById("adminPassword").value})});document.getElementById("adminPassword").value="";securityMessage.textContent="";await showDashboard();}
+ catch(err){securityMessage.textContent=err.message;}
+});
+document.getElementById("verifyForm").addEventListener("submit",async e=>{
+ e.preventDefault();verifyMessage.textContent="Checking code…";
+ try{
+  const result=await api("/api/security/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({item_id:document.getElementById("reportId").value,code:document.getElementById("verificationCode").value})});
+  verifyMessage.textContent=result.message;e.target.reset();await showDashboard();
+ }catch(err){verifyMessage.textContent=err.message;}
+});
+document.getElementById("refreshReports").addEventListener("click",showDashboard);
+document.getElementById("securityLogout").addEventListener("click",async()=>{
+ try{await api("/api/security/logout",{method:"POST"});dashboard.hidden=true;loginPanel.hidden=false;}
+ catch(err){alert(err.message);}
+});
+showDashboard();
+
+document.querySelector('#desk').onclick=()=>{db.staff=true;showDashboard()};
+}
+
+let active;
+function render(force=false){
+ const anchor=location.hash.slice(1);
+ const page=anchor==='security'||(anchor==='dashboard'&&active==='security')?'security':anchor==='login'?'login':'index';
+ if(force===true||active!==page){
+   active=page;
+   const tpl=document.getElementById('page-'+page);
+   document.body.className=tpl.dataset.class;
+   document.getElementById('view').replaceChildren(tpl.content.cloneNode(true));
+   ({index:init_index,login:init_login,security:init_security})[page]();
+   window.scrollTo(0,0);
+ }
+ if(anchor==='overview')window.scrollTo(0,0);
+ else document.getElementById(anchor)?.scrollIntoView();
+}
+window.addEventListener('hashchange',render);
+render();
+</script></body></html>
